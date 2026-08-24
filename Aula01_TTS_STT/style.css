@@ -1,0 +1,289 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f3f4f6;
+    color: #010101;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+h1 {
+    margin-bottom: 10px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.cabecalho h1 {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.descricao {
+    margin-bottom: 10px;
+    color: #6b7280;
+    text-align: center;
+}
+
+.card {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9ca3af;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #010101;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+textarea {
+    min-height: 120px;
+    font-family: Consolas, monospace;
+    resize: horizontal;
+}
+
+textarea:focus {
+    opacity: 0.85;
+}
+
+#transcricao {
+    min-height: 80px;
+}
+
+.tipos {
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.tipos legend {
+    padding: 0 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+}
+
+.tipos label {
+    display: inline-block;
+    margin: 0 15px 0 0;
+    font-weight: normal;
+    color: #010101;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+button{
+    padding: 10px 16px;
+    background-color: #6b7280;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover{
+    opacity: 0.85;
+}
+
+button:disabled{
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.botao-principal {
+    background-color: #2563eb;
+}
+
+.status{
+    margin-top: 15px;
+    padding: 10px;
+    border-left: 4px solid #2563eb;
+    background-color: white;
+}
+
+.contador {
+    margin: 5px 0;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: right;
+}
+
+.badge {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge.correto {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge.omissao {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge.substituicao {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge.insercao {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.controle {
+    margin-bottom: 12px;
+}
+
+.controle input[type="range"] {
+    width: 100%;
+}
+
+.historico-item {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background-color: #f9fafb;
+    list-style: none;
+}
+
+.historico-item p {
+    margin: 4px 0;
+    word-break: break-word;
+}
+
+.historico-detalhes {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.historico-item button {
+    margin-top: 6px;
+}
+
+.historico-vazio {
+    color: #6b7280;
+    list-style: none;
+}
+
+.aviso {
+    color: #b91c1c;
+    font-size: 14px;
+    text-align: center;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Tema escuro */
+body.escuro {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+body.escuro h1,
+body.escuro .descricao {
+    color: #9ca3af;
+}
+
+body.escuro .card {
+    background-color: #1f2937;
+    border-color: #374151;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+body.escuro label,
+body.escuro .tipos legend,
+body.escuro .tipos label {
+    color: #d1d5db;
+}
+
+body.escuro textarea,
+body.escuro select {
+    background-color: #111827;
+    border-color: #4b5563;
+    color: #f9fafb;
+}
+
+body.escuro .status {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
+
+body.escuro .contador,
+body.escuro .historico-detalhes,
+body.escuro .historico-vazio {
+    color: #9ca3af;
+}
+
+body.escuro .historico-item {
+    background-color: #111827;
+    border-color: #374151;
+}
+
+@media (max-width:600px) {
+    .container {
+        margin: 20px auto;
+    }
+    .cabecalho {
+        flex-direction: column-reverse;
+    }
+    .botoes {
+        flex-direction: column;
+    }
+    button {
+        width: 100%;
+    }
+}

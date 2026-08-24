@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de STT e Painel de TTS</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <main class="container">
+        <div class="cabecalho">
+            <h1>Reconhecimento e Síntese de voz</h1>
+            <button id="alternarTema">Tema escuro</button>
+        </div>
+
+        <p class="descricao">
+            Simule um reconhecimento de voz, revise a transcrição e escute o texto com os controles de síntese!
+        </p>
+
+        <!-- Parte 1 - Simulador de STT -->
+        <section class="card">
+            <h2>Simulador de STT</h2>
+
+            <label for="fraseTeste">Frase de teste</label>
+            <select id="fraseTeste"></select>
+
+            <fieldset class="tipos">
+                <legend>Resultado simulado</legend>
+                <label><input type="radio" name="tipoResultado" value="correto" checked> Correto</label>
+                <label><input type="radio" name="tipoResultado" value="omissao"> Omissão</label>
+                <label><input type="radio" name="tipoResultado" value="substituicao"> Substituição</label>
+                <label><input type="radio" name="tipoResultado" value="insercao"> Inserção</label>
+            </fieldset>
+
+            <p>
+                <strong>Texto esperado:</strong>
+                <span id="textoEsperado"></span>
+            </p>
+
+            <label for="transcricao">Transcrição simulada (revise e corrija se precisar)</label>
+            <textarea
+                id="transcricao"
+                placeholder="A transcrição simulada aparece aqui">
+            </textarea>
+
+            <p id="erroSimulado" class="badge"></p>
+
+            <div class="botoes">
+                <button id="usarTranscricao" class="botao-principal">
+                    Enviar para a síntese
+                </button>
+            </div>
+        </section>
+
+        <!-- Parte 2 - Painel de TTS -->
+        <section class="card">
+            <h2>Painel de TTS</h2>
+
+            <label for="texto">Texto para reproduzir</label>
+            <textarea
+                id="texto"
+                placeholder="O texto revisado aparece aqui"
+                maxlength="500">
+            </textarea>
+
+            <p id="contador" class="contador">
+                0/500 caracteres
+            </p>
+
+            <div class="controles">
+                <div class="controle">
+                    <label for="voz">Voz</label>
+                    <select id="voz"></select>
+                </div>
+
+                <div class="controle">
+                    <label for="idioma">Idioma</label>
+                    <select id="idioma"></select>
+                </div>
+
+                <div class="controle">
+                    <label for="velocidade">Velocidade (<span id="valorVelocidade">1</span>)</label>
+                    <input id="velocidade" type="range" min="0.5" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="controle">
+                    <label for="tom">Tom (<span id="valorTom">1</span>)</label>
+                    <input id="tom" type="range" min="0" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="controle">
+                    <label for="volume">Volume (<span id="valorVolume">1</span>)</label>
+                    <input id="volume" type="range" min="0" max="1" step="0.1" value="1">
+                </div>
+            </div>
+
+            <p id="alertaSensivel" class="aviso oculto"></p>
+
+            <p id="previewLeitura" class="contador"></p>
+
+            <div class="botoes">
+                <button id="falar" class="botao-principal">
+                    Reproduzir
+                </button>
+
+                <button id="pausar" disabled>
+                    Pausar
+                </button>
+
+                <button id="continuar" disabled>
+                    Continuar
+                </button>
+
+                <button id="interromper" disabled>
+                    Interromper
+                </button>
+
+                <button id="copiar">
+                    Copiar texto
+                </button>
+            </div>
+
+            <p id="status" class="status">
+                Ajuste os controles e reproduza o texto.
+            </p>
+        </section>
+
+        <!-- Textos técnicos prontos -->
+        <section class="card">
+            <h2>Textos técnicos prontos</h2>
+            <ul id="listaTextos">
+                <li> Crie uma classe chamada Produto </li>
+                <li> Analise o método CalcularTotal </li>
+                <li> Explique o erro NullReferenceException </li>
+                <li> Adicione CancellationToken no Endpoint da API </li>
+            </ul>
+        </section>
+
+        <!-- Parte 4 - Histórico -->
+        <section class="card">
+            <h2>Histórico das últimas reproduções</h2>
+            <ul id="historico"></ul>
+
+            <div class="botoes">
+                <button id="exportarHistorico">
+                    Exportar em JSON
+                </button>
+            </div>
+        </section>
+
+        <p class="aviso">
+            Não dite senhas, tokens ou dados pessoais.
+        </p>
+
+        <script src="script.js"></script>
+    </main>
+</body>
+</html>
